@@ -1,6 +1,5 @@
 package com.codewithfk.data.di
 
-import com.codewithfk.data.datasource.DummyDataSource
 import com.codewithfk.data.datasource.RemoteDataSource
 import com.codewithfk.data.repository.ListingRepositoryImpl
 import com.codewithfk.data.repository.UserRepositoryImp
@@ -21,8 +20,6 @@ import kotlinx.serialization.json.Json
 import org.koin.dsl.module
 
 val dataModule = module {
-    single { DummyDataSource() }
-
     single<HttpClient> {
         HttpClient {
             install(ContentNegotiation) {
@@ -46,7 +43,7 @@ val dataModule = module {
 
     single<ListingRepository> {
         ListingRepositoryImpl(
-            get<DummyDataSource>()
+            get<RemoteDataSource>()
         )
     }
 
