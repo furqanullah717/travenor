@@ -3,6 +3,7 @@ package com.codewithfk.presentation.di
 import com.codewithfk.domain.usecase.GetAllListingUseCase
 import com.codewithfk.domain.usecase.RegisterUseCase
 import com.codewithfk.domain.usecase.SignInUseCase
+import com.codewithfk.presentation.feature.details.TravelListingDetailsViewModel
 import com.codewithfk.presentation.feature.listings.TravelListingViewModel
 import com.codewithfk.presentation.feature.register.SignInViewModel
 import com.codewithfk.presentation.feature.signIn.RegisterUiState
@@ -14,4 +15,5 @@ val presentationModule = module {
     viewModel { TravelListingViewModel(get<GetAllListingUseCase>()) }
     viewModel { SignInViewModel(get<SignInUseCase>()) }
     viewModel { RegisterViewModel(get<RegisterUseCase>()) }
+    viewModel { (itemID:String) -> TravelListingDetailsViewModel(get(), itemID) }
 }

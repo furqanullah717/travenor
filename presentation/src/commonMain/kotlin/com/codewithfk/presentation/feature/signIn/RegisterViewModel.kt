@@ -5,12 +5,17 @@ import androidx.lifecycle.viewModelScope
 import com.codewithfk.domain.model.RegisterModel
 import com.codewithfk.domain.usecase.RegisterUseCase
 import com.codewithfk.domain.usecase.SignInUseCase
+import com.codewithfk.presentation.feature.register.AuthNavigation
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
 class RegisterViewModel(private val registerUseCase: RegisterUseCase) : ViewModel() {
 
+    private val _navigationState = MutableSharedFlow<AuthNavigation>()
+    val navigationState = _navigationState.asSharedFlow()
     private val _uiState = MutableStateFlow(RegisterUiState())
     val uiState = _uiState.asStateFlow()
 
@@ -61,10 +66,17 @@ class RegisterViewModel(private val registerUseCase: RegisterUseCase) : ViewMode
             )
             result.onSuccess { user ->
                 _uiState.value = _uiState.value.copy(user = user, isLoading = false)
+                _navigationState.emit(AuthNavigation.ToListing)
             }.onFailure { error ->
                 _uiState.value =
                     _uiState.value.copy(errorMessage = error.message, isLoading = false)
             }
+        }
+    }
+
+    fun navigateToLogin() {
+        viewModelScope.launch {
+            _navigationState.emit(AuthNavigation.ToLogin)
         }
     }
 

@@ -2,6 +2,7 @@ package com.codewithfk.travenor.ui.listing
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -28,9 +29,12 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.navigation3.runtime.NavBackStack
+import androidx.navigation3.runtime.NavKey
 import coil3.compose.AsyncImage
 import com.codewithfk.domain.model.TravelListing
 import com.codewithfk.presentation.feature.listings.TravelListingViewModel
+import com.codewithfk.travenor.navigation.NavRoutes
 import com.codewithfk.travenor.theme.Orange
 import com.codewithfk.travenor.widgets.MultiHighlightedText
 import com.codewithfk.travenor.widgets.TextHighlight
@@ -45,7 +49,10 @@ import travenorcmp.composeapp.generated.resources.user
 
 
 @Composable
-fun HomeListingScreen(viewModel: TravelListingViewModel = koinViewModel()) {
+fun HomeListingScreen(
+    backStack: NavBackStack<NavKey>,
+    viewModel: TravelListingViewModel = koinViewModel()
+) {
 
     val uiState = viewModel.state.collectAsState()
     Scaffold {
@@ -118,7 +125,9 @@ fun HomeListingScreen(viewModel: TravelListingViewModel = koinViewModel()) {
             uiState.value.listings.takeIf { it.isNotEmpty() }?.let {
                 LazyRow {
                     items(it.size) { index ->
-                        DestinationCard(model = it[index])
+                        DestinationCard(model = it[index]) {
+                            backStack.add(NavRoutes.ListingDetails(id = it.id))
+                        }
                     }
                 }
             }
@@ -128,12 +137,15 @@ fun HomeListingScreen(viewModel: TravelListingViewModel = koinViewModel()) {
 
 
 @Composable
-fun DestinationCard(model: TravelListing) {
+fun DestinationCard(model: TravelListing, onItemClick: (TravelListing) -> Unit) {
     Column(
         modifier = Modifier
             .padding(start = 8.dp, end = 8.dp)
             .width(250.dp)
             .background(Color.LightGray.copy(alpha = 0.1f), shape = RoundedCornerShape(16.dp))
+            .clickable {
+                onItemClick(model)
+            }
             .padding(vertical = 16.dp),
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
@@ -179,5 +191,5 @@ fun DestinationCard(model: TravelListing) {
 @Composable
 @Preview(showBackground = true)
 fun HomeListingScreenPreview() {
-    HomeListingScreen()
+//    HomeListingScreen()
 }

@@ -23,6 +23,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -35,29 +36,46 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.navigation3.runtime.NavBackStack
+import androidx.navigation3.runtime.NavKey
+import com.codewithfk.presentation.feature.register.AuthNavigation
 import com.codewithfk.presentation.feature.register.SignInViewModel
-import com.codewithfk.presentation.feature.signIn.RegisterViewModel
+import com.codewithfk.travenor.navigation.NavRoutes
 import com.codewithfk.travenor.widgets.TravenorCircleImageButton
 import com.codewithfk.travenor.widgets.TravenorSpacer
 import com.codewithfk.travenor.widgets.TravenorTextField
+import kotlinx.coroutines.flow.collectLatest
 import org.jetbrains.compose.ui.tooling.preview.Preview
 import org.koin.compose.viewmodel.koinViewModel
 
 
 @Composable
-fun LoginScreen(viewModel: SignInViewModel = koinViewModel()) {
+fun LoginScreen(backStack: NavBackStack<NavKey>, viewModel: SignInViewModel = koinViewModel()) {
 
     val uiState = viewModel.uiState.collectAsState()
     val email = viewModel.email.collectAsState()
     val password = viewModel.password.collectAsState()
 
+    LaunchedEffect(true) {
+        viewModel.navigationState.collectLatest {
+            when (it) {
+                is AuthNavigation.ToListing -> {
+                    backStack.add(NavRoutes.Listing).apply { backStack.remove(NavRoutes.Login) }
+                }
+
+                is AuthNavigation.ToSignUp -> {
+                    backStack.add(NavRoutes.SignUp)
+                }
+
+                else -> {}
+            }
+        }
+    }
+
     Scaffold {
-
-
         var passwordVisibility by remember { mutableStateOf(false) }
         Column(modifier = Modifier.fillMaxSize().padding(it)) {
             uiState.value.user?.let {
-
                 Text(it.toString())
             }
             TravenorCircleImageButton(
@@ -172,7 +190,9 @@ fun LoginScreen(viewModel: SignInViewModel = koinViewModel()) {
                     "Don't have an account?",
                     color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f)
                 )
-                TextButton(onClick = {}) {
+                TextButton(onClick = {
+                    viewModel.onSignUpClick()
+                }) {
                     Text("Sign Up", color = MaterialTheme.colorScheme.primary)
                 }
             }
