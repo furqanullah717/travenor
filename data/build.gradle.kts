@@ -2,6 +2,7 @@ plugins {
     alias(libs.plugins.kotlinMultiplatform)
     alias(libs.plugins.androidKotlinMultiplatformLibrary)
     alias(libs.plugins.androidLint)
+    alias { libs.plugins.kotlinSerialization }
 }
 
 kotlin {
@@ -41,7 +42,14 @@ kotlin {
                 implementation(project(":domain"))
                 implementation(libs.kotlinx.coroutines.core)
                 implementation(libs.koin.core)
-
+                implementation(libs.ktor.client.core)
+                implementation(libs.ktor.client.content.negotiation)
+                implementation(libs.ktor.client.logging)
+                implementation(libs.ktor.serialization.kotlinx.json)
+                implementation(libs.kotlinx.coroutines.core)
+                implementation(libs.kotlinx.serialization.json)
+                implementation(libs.androidx.datastore)
+                implementation(libs.androidx.datastore.preferences)
             }
         }
     }
