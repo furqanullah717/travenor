@@ -1,6 +1,7 @@
 package com.codewithfk.travenor.navigation
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
 import androidx.navigation3.runtime.NavEntry
 import androidx.navigation3.runtime.NavKey
@@ -15,10 +16,8 @@ import com.codewithfk.travenor.ui.signup.SignUpScreen
 import kotlinx.serialization.modules.SerializersModule
 import kotlinx.serialization.modules.polymorphic
 
-
 @Composable
-fun TrevnorNavRoot() {
-
+fun TrevnorNavRoot(userToken: String?) {
     val backStack = rememberNavBackStack(
         configuration = SavedStateConfiguration {
             serializersModule = SerializersModule {
@@ -29,7 +28,7 @@ fun TrevnorNavRoot() {
                 }
             }
         },
-        NavRoutes.Listing
+        if(userToken!=null) NavRoutes.Listing else NavRoutes.Login
     )
 
     NavDisplay(

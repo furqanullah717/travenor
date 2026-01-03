@@ -1,8 +1,13 @@
 package com.codewithfk.data.di
 
+import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.Preferences
+import com.codewithfk.data.datasource.CacheDataSource
 import com.codewithfk.data.datasource.RemoteDataSource
+import com.codewithfk.data.repository.CacheRepositoryImpl
 import com.codewithfk.data.repository.ListingRepositoryImpl
 import com.codewithfk.data.repository.UserRepositoryImp
+import com.codewithfk.domain.repository.CacheRepository
 import com.codewithfk.domain.repository.ListingRepository
 import com.codewithfk.domain.repository.UserRepository
 import io.ktor.client.HttpClient
@@ -40,6 +45,7 @@ val dataModule = module {
     }
 
     single { RemoteDataSource(httpClient = get<HttpClient>(), get()) }
+    single { CacheDataSource(dataStore = get<DataStore<Preferences>>()) }
 
     single<ListingRepository> {
         ListingRepositoryImpl(
@@ -49,7 +55,10 @@ val dataModule = module {
 
     single<UserRepository> {
         UserRepositoryImp(
-            get<RemoteDataSource>()
+            get<RemoteDataSource>(), get<CacheDataSource>()
         )
+    }
+    single<CacheRepository> {
+        CacheRepositoryImpl(get())
     }
 }
