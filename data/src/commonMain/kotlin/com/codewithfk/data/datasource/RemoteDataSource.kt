@@ -2,6 +2,7 @@ package com.codewithfk.data.datasource
 
 import com.codewithfk.data.model.ListingResponse
 import com.codewithfk.data.model.SignInResponse
+import com.codewithfk.data.model.TravelListingDto
 import com.codewithfk.data.model.request.RegisterRequest
 import com.codewithfk.data.model.request.SignInRequest
 import io.ktor.client.HttpClient
@@ -15,7 +16,7 @@ class RemoteDataSource(private val httpClient: HttpClient, private val baseUrl: 
     private val SIGN_IN_ENDPOINT = "${BASE_URL}/auth/login"
     private val REGISTER_ENDPOINT = "${BASE_URL}/auth/register"
     private val LISTING_ENDPOINT = "${BASE_URL}/listings"
-
+    private fun getListingByIDEndpoint(id: String) = "${BASE_URL}/listings/$id"
     suspend fun signIn(request: SignInRequest): Result<SignInResponse> {
         return try {
             val response = httpClient.post(urlString = SIGN_IN_ENDPOINT) {
@@ -40,6 +41,14 @@ class RemoteDataSource(private val httpClient: HttpClient, private val baseUrl: 
     suspend fun getAllListing() : Result<ListingResponse>{
         return try {
             val response = httpClient.get(urlString = LISTING_ENDPOINT)
+            Result.success(response.body())
+        } catch (ex: Exception) {
+            Result.failure(ex)
+        }
+    }
+    suspend fun getListingByID(id: String) : Result<TravelListingDto>{
+        return try {
+            val response = httpClient.get(urlString = getListingByIDEndpoint(id))
             Result.success(response.body())
         } catch (ex: Exception) {
             Result.failure(ex)

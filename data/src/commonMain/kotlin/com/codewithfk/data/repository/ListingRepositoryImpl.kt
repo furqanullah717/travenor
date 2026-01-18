@@ -22,4 +22,15 @@ class ListingRepositoryImpl(val dataSource: RemoteDataSource) : ListingRepositor
             throw dtos.exceptionOrNull()!!
         }
     }
+
+    override suspend fun getListingById(id: String): Result<TravelListing?> {
+        val dtoResult = dataSource.getListingByID(id)
+        if (dtoResult.isSuccess) {
+            val dto = dtoResult.getOrNull()
+            val model = dto?.let { TravelListingMapper.toDomain(it) }
+            return Result.success(model)
+        } else {
+            throw dtoResult.exceptionOrNull()!!
+        }
+    }
 }
