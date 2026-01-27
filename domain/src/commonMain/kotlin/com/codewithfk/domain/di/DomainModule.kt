@@ -1,8 +1,10 @@
 package com.codewithfk.domain.di
 
+import com.codewithfk.domain.repository.BookingRepository
 import com.codewithfk.domain.repository.CacheRepository
 import com.codewithfk.domain.repository.ListingRepository
 import com.codewithfk.domain.repository.UserRepository
+import com.codewithfk.domain.usecase.CheckAvailabilityUseCase
 import com.codewithfk.domain.usecase.GetAllListingUseCase
 import com.codewithfk.domain.usecase.GetAuthTokenUseCase
 import com.codewithfk.domain.usecase.GetListingByIdUseCase
@@ -26,5 +28,8 @@ val domainModule = module {
     }
     factory {
         GetListingByIdUseCase(get<ListingRepository>())
+    }
+    factory {
+        CheckAvailabilityUseCase(get<BookingRepository>())
     }
 }

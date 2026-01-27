@@ -38,6 +38,7 @@ import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
 import coil3.compose.AsyncImage
 import com.codewithfk.presentation.feature.details.TravelListingDetailsViewModel
+import com.codewithfk.travenor.navigation.NavRoutes
 import com.codewithfk.travenor.widgets.TravenorCircleImageButton
 import com.codewithfk.travenor.widgets.TravenorSpacer
 import org.jetbrains.compose.resources.painterResource
@@ -217,7 +218,9 @@ fun TravelItemDetailsScreen(
                 }
             }
             Button(
-                onClick = {},
+                onClick = {
+                    backStack.add(NavRoutes.Checkout(itemId))
+                },
                 modifier = Modifier.fillMaxWidth().padding(16.dp),
                 shape = RoundedCornerShape(12.dp)
             ) {

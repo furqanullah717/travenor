@@ -9,6 +9,7 @@ import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
 import androidx.savedstate.serialization.SavedStateConfiguration
+import com.codewithfk.travenor.ui.checkout.CheckoutScreen
 import com.codewithfk.travenor.ui.details.TravelItemDetailsScreen
 import com.codewithfk.travenor.ui.listing.HomeListingScreen
 import com.codewithfk.travenor.ui.signin.LoginScreen
@@ -25,6 +26,7 @@ fun TrevnorNavRoot(userToken: String?) {
                     subclass(NavRoutes.Login::class, NavRoutes.Login.serializer())
                     subclass(NavRoutes.SignUp::class, NavRoutes.SignUp.serializer())
                     subclass(NavRoutes.Listing::class, NavRoutes.Listing.serializer())
+                    subclass(NavRoutes.Checkout::class, NavRoutes.Checkout.serializer())
                 }
             }
         },
@@ -54,6 +56,9 @@ fun TrevnorNavRoot(userToken: String?) {
 
                 is NavRoutes.ListingDetails -> NavEntry(key) {
                     TravelItemDetailsScreen(backStack = backStack, itemId = key.id)
+                }
+                is NavRoutes.Checkout -> NavEntry(key) {
+                    CheckoutScreen(backStack = backStack, itemId = key.id)
                 }
 
                 else -> error("Unknown NavRoute: $key")

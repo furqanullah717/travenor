@@ -19,6 +19,7 @@ data class TravelListing(
     val amenities: List<String>?,
     val rating: Double,
     val reviewCount: Int,
-    val isActive: Boolean
+    val isActive: Boolean,
+    val tripDates: List<TripDate>?
 ) {
 }

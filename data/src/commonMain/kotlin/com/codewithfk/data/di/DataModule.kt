@@ -4,9 +4,11 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import com.codewithfk.data.datasource.CacheDataSource
 import com.codewithfk.data.datasource.RemoteDataSource
+import com.codewithfk.data.repository.BookingRepositoryImpl
 import com.codewithfk.data.repository.CacheRepositoryImpl
 import com.codewithfk.data.repository.ListingRepositoryImpl
 import com.codewithfk.data.repository.UserRepositoryImp
+import com.codewithfk.domain.repository.BookingRepository
 import com.codewithfk.domain.repository.CacheRepository
 import com.codewithfk.domain.repository.ListingRepository
 import com.codewithfk.domain.repository.UserRepository
@@ -44,7 +46,7 @@ val dataModule = module {
         }
     }
 
-    single { RemoteDataSource(httpClient = get<HttpClient>(), get()) }
+    single { RemoteDataSource(httpClient = get<HttpClient>(), get(), get()) }
     single { CacheDataSource(dataStore = get<DataStore<Preferences>>()) }
 
     single<ListingRepository> {
@@ -61,4 +63,6 @@ val dataModule = module {
     single<CacheRepository> {
         CacheRepositoryImpl(get())
     }
+
+    single<BookingRepository> { BookingRepositoryImpl(get()) }
 }

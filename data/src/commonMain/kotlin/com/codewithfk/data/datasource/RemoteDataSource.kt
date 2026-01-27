@@ -1,17 +1,20 @@
 package com.codewithfk.data.datasource
 
+import com.codewithfk.data.model.BookingAvailabilityDto
 import com.codewithfk.data.model.ListingResponse
 import com.codewithfk.data.model.SignInResponse
 import com.codewithfk.data.model.TravelListingDto
+import com.codewithfk.data.model.request.CheckAvailabilityRequest
 import com.codewithfk.data.model.request.RegisterRequest
 import com.codewithfk.data.model.request.SignInRequest
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
 import io.ktor.client.request.get
+import io.ktor.client.request.header
 import io.ktor.client.request.post
 import io.ktor.client.request.setBody
 
-class RemoteDataSource(private val httpClient: HttpClient, private val baseUrl: String) {
+class RemoteDataSource(private val httpClient: HttpClient, private val baseUrl: String, private val cacheDataSource: CacheDataSource) {
     private val BASE_URL = baseUrl
     private val SIGN_IN_ENDPOINT = "${BASE_URL}/auth/login"
     private val REGISTER_ENDPOINT = "${BASE_URL}/auth/register"
@@ -49,6 +52,19 @@ class RemoteDataSource(private val httpClient: HttpClient, private val baseUrl: 
     suspend fun getListingByID(id: String) : Result<TravelListingDto>{
         return try {
             val response = httpClient.get(urlString = getListingByIDEndpoint(id))
+            Result.success(response.body())
+        } catch (ex: Exception) {
+            Result.failure(ex)
+        }
+    }
+    suspend fun checkBookingAvailability(request: CheckAvailabilityRequest) : Result<BookingAvailabilityDto>{
+        return try {
+            val response = httpClient.post(urlString = "${BASE_URL}/bookings/check-availability") {
+                setBody(request)
+                header(
+                    "Authorization", "Bearer ${cacheDataSource.getAuthToken()}"
+                )
+            }
             Result.success(response.body())
         } catch (ex: Exception) {
             Result.failure(ex)

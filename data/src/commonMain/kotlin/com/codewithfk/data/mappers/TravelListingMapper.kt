@@ -24,7 +24,8 @@ object TravelListingMapper {
             availableTo = dto.availableTo,
             amenities = dto.amenities,
             reviewCount = dto.reviewCount,
-            isActive = dto.isActive
+            isActive = dto.isActive,
+            tripDates = dto.tripDates?.let { TripDateMapper.toDomain(it) }
         )
     }
 
