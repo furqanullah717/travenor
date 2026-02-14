@@ -1,6 +1,8 @@
 package com.codewithfk.presentation.feature.checkout
 
+import com.codewithfk.domain.model.Booking
 import com.codewithfk.domain.model.BookingAvailability
+import com.codewithfk.domain.model.PaymentIntent
 import com.codewithfk.domain.model.TravelListing
 
 data class CheckoutUiState(
@@ -11,5 +13,7 @@ data class CheckoutUiState(
     val numberOfGuests: Int = 1,
     val isCheckingAvailability: Boolean = false,
     val availabilityErrorMessage: String? = null,
-    val bookingAvailability: BookingAvailability? = null
+    val bookingAvailability: BookingAvailability? = null,
+    val creatingBooking: Boolean = false,
+    val paymentIntent: PaymentIntent? = null,
 )

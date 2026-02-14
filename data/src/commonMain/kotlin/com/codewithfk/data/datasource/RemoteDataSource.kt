@@ -1,10 +1,13 @@
 package com.codewithfk.data.datasource
 
 import com.codewithfk.data.model.BookingAvailabilityDto
+import com.codewithfk.data.model.BookingDto
 import com.codewithfk.data.model.ListingResponse
+import com.codewithfk.data.model.PaymentIntentDto
+import com.codewithfk.data.model.PaymentIntentInfoRequest
 import com.codewithfk.data.model.SignInResponse
 import com.codewithfk.data.model.TravelListingDto
-import com.codewithfk.data.model.request.CheckAvailabilityRequest
+import com.codewithfk.data.model.request.BookingInfoRequest
 import com.codewithfk.data.model.request.RegisterRequest
 import com.codewithfk.data.model.request.SignInRequest
 import io.ktor.client.HttpClient
@@ -57,10 +60,37 @@ class RemoteDataSource(private val httpClient: HttpClient, private val baseUrl: 
             Result.failure(ex)
         }
     }
-    suspend fun checkBookingAvailability(request: CheckAvailabilityRequest) : Result<BookingAvailabilityDto>{
+    suspend fun checkBookingAvailability(request: BookingInfoRequest) : Result<BookingAvailabilityDto>{
         return try {
             val response = httpClient.post(urlString = "${BASE_URL}/bookings/check-availability") {
                 setBody(request)
+                header(
+                    "Authorization", "Bearer ${cacheDataSource.getAuthToken()}"
+                )
+            }
+            Result.success(response.body())
+        } catch (ex: Exception) {
+            Result.failure(ex)
+        }
+    }
+    suspend fun createBooking(request: BookingInfoRequest) : Result<BookingDto>{
+        return try {
+            val response = httpClient.post(urlString = "${BASE_URL}/bookings") {
+                setBody(request)
+                header(
+                    "Authorization", "Bearer ${cacheDataSource.getAuthToken()}"
+                )
+            }
+            Result.success(response.body())
+        } catch (ex: Exception) {
+            Result.failure(ex)
+        }
+    }
+
+    suspend fun createPaymentIntent(intentInfoRequest: PaymentIntentInfoRequest) : Result<PaymentIntentDto>{
+        return try {
+            val response = httpClient.post(urlString = "${BASE_URL}/payments/intent") {
+                setBody(intentInfoRequest)
                 header(
                     "Authorization", "Bearer ${cacheDataSource.getAuthToken()}"
                 )

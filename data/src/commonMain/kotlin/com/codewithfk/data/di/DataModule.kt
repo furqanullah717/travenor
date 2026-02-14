@@ -7,10 +7,12 @@ import com.codewithfk.data.datasource.RemoteDataSource
 import com.codewithfk.data.repository.BookingRepositoryImpl
 import com.codewithfk.data.repository.CacheRepositoryImpl
 import com.codewithfk.data.repository.ListingRepositoryImpl
+import com.codewithfk.data.repository.PaymentRepositoryImpl
 import com.codewithfk.data.repository.UserRepositoryImp
 import com.codewithfk.domain.repository.BookingRepository
 import com.codewithfk.domain.repository.CacheRepository
 import com.codewithfk.domain.repository.ListingRepository
+import com.codewithfk.domain.repository.PaymentRepository
 import com.codewithfk.domain.repository.UserRepository
 import io.ktor.client.HttpClient
 import io.ktor.client.plugins.DefaultRequest
@@ -19,6 +21,7 @@ import io.ktor.client.plugins.logging.DEFAULT
 import io.ktor.client.plugins.logging.LogLevel
 import io.ktor.client.plugins.logging.Logger
 import io.ktor.client.plugins.logging.Logging
+import io.ktor.client.plugins.logging.SIMPLE
 import io.ktor.client.request.header
 import io.ktor.http.ContentType
 import io.ktor.http.HttpHeaders
@@ -38,7 +41,7 @@ val dataModule = module {
             }
             install(Logging) {
                 level = LogLevel.ALL
-                logger = Logger.DEFAULT
+                logger = Logger.SIMPLE
             }
             install(DefaultRequest) {
                 header(HttpHeaders.ContentType, ContentType.Application.Json)
@@ -65,4 +68,5 @@ val dataModule = module {
     }
 
     single<BookingRepository> { BookingRepositoryImpl(get()) }
+    single<PaymentRepository> { PaymentRepositoryImpl(get()) }
 }

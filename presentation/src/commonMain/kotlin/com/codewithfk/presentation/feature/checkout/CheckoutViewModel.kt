@@ -3,6 +3,8 @@ package com.codewithfk.presentation.feature.checkout
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.codewithfk.domain.usecase.CheckAvailabilityUseCase
+import com.codewithfk.domain.usecase.CreateBookingUseCase
+import com.codewithfk.domain.usecase.CreatePaymentIntentUseCase
 import com.codewithfk.domain.usecase.GetListingByIdUseCase
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -10,7 +12,9 @@ import kotlinx.coroutines.launch
 
 class CheckoutViewModel(
     val itemID: String, val getListingByIdUseCase: GetListingByIdUseCase,
-    private val checkAvailabilityUseCase: CheckAvailabilityUseCase
+    private val checkAvailabilityUseCase: CheckAvailabilityUseCase,
+    private val createBookingUseCase: CreateBookingUseCase,
+    private val createPaymentIntentUseCase: CreatePaymentIntentUseCase
 ) :
     ViewModel() {
 
@@ -97,6 +101,63 @@ class CheckoutViewModel(
                     availabilityErrorMessage = null,
                     bookingAvailability = availability
                 )
+            }
+        }
+    }
+
+    fun createBooking() {
+        val listing = uiState.value.listing
+        val tripDateId = uiState.value.selectedTripDateId
+        val numberOfGuests = uiState.value.numberOfGuests
+
+        if (listing == null || tripDateId == null) {
+            _uiState.value = uiState.value.copy(
+                availabilityErrorMessage = "Please select a trip date",
+                bookingAvailability = null
+            )
+            return
+        }
+
+        viewModelScope.launch {
+            _uiState.value = uiState.value.copy(
+                creatingBooking = true,
+                availabilityErrorMessage = null,
+                paymentIntent = null
+            )
+
+            val booking = createBookingUseCase.execute(
+                listingId = listing.id,
+                tripDateId = tripDateId,
+                noOfPeople = numberOfGuests
+            )
+
+            if (booking == null) {
+                _uiState.value = uiState.value.copy(
+                    creatingBooking = false,
+                    availabilityErrorMessage = "Failed to create booking",
+                    paymentIntent = null
+                )
+            } else {
+                booking.let {
+                    val paymentIntent = createPaymentIntentUseCase.execute(
+                        bookingID = it.id,
+                        amount = it.totalPrice,
+                        currency =it.currency
+                    )
+                    if (paymentIntent == null) {
+                        _uiState.value = uiState.value.copy(
+                            creatingBooking = false,
+                            availabilityErrorMessage = "Failed to create payment intent",
+                            paymentIntent = null
+                        )
+                    } else {
+                        _uiState.value = uiState.value.copy(
+                            creatingBooking = false,
+                            availabilityErrorMessage = null,
+                            paymentIntent = paymentIntent
+                        )
+                    }
+                }
             }
         }
     }

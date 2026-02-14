@@ -19,6 +19,6 @@ val presentationModule = module {
     viewModel { SignInViewModel(get<SignInUseCase>()) }
     viewModel { RegisterViewModel(get<RegisterUseCase>()) }
     viewModel { (itemID: String) -> TravelListingDetailsViewModel(get(), itemID) }
-    viewModel { (itemID: String) -> CheckoutViewModel(itemID, get(),get()) }
+    viewModel { (itemID: String) -> CheckoutViewModel(itemID, get(), get(), get(), get()) }
     viewModel { AppViewModel(get<GetAuthTokenUseCase>()) }
 }

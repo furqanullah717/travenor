@@ -31,7 +31,9 @@ import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -45,6 +47,8 @@ import com.codewithfk.domain.model.BookingAvailability
 import com.codewithfk.domain.model.TravelListing
 import com.codewithfk.domain.model.TripDate
 import com.codewithfk.presentation.feature.checkout.CheckoutViewModel
+import com.codewithfk.travenor.payments.PaymentResult
+import com.codewithfk.travenor.payments.StripePaymentHandler
 import com.codewithfk.travenor.widgets.TravenorCircleImageButton
 import com.codewithfk.travenor.widgets.TravenorSpacer
 import org.jetbrains.compose.resources.vectorResource
@@ -60,7 +64,32 @@ fun CheckoutScreen(
 ) {
 
     Scaffold {
+
+        val paymentHandler = remember { StripePaymentHandler() }
         val uiState = viewModel.uiState.collectAsState()
+        LaunchedEffect(uiState.value.paymentIntent) {
+            uiState.value.paymentIntent?.let {
+                val resultStatus = paymentHandler.processPayment(it.clientSecret)
+                when (resultStatus) {
+                    is PaymentResult.Success -> {
+                        // Handle successful payment, e.g., navigate to confirmation screen
+                        println("TrevenorPayments: Payment successful!")
+                    }
+
+                    is PaymentResult.Failure -> {
+                        // Handle payment failure, e.g., show error message
+                        println("TrevenorPayments: Payment failed ${resultStatus.errorMessage}")
+                    }
+
+                    is PaymentResult.Cancelled -> {
+                        println("TrevenorPayments: Payment cancelled by user.")
+                    }
+                }
+
+            }
+        }
+
+
         Column(modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
             if (uiState.value.isLoading) {
                 Column(
@@ -98,7 +127,8 @@ fun CheckoutScreen(
                     isCheckingAvailability = uiState.value.isCheckingAvailability,
                     availability = uiState.value.bookingAvailability,
                     onGuestAdded = { viewModel.addGuest() },
-                    onGuestRemoved = { viewModel.removeGuest() }
+                    onGuestRemoved = { viewModel.removeGuest() },
+                    proceedToPayment = { viewModel.createBooking() }
                 )
             }
         }
@@ -115,6 +145,7 @@ fun CheckoutContent(
     availability: BookingAvailability? = null,
     onGuestAdded: () -> Unit,
     onGuestRemoved: () -> Unit,
+    proceedToPayment: () -> Unit
 ) {
     Column {
         CheckoutHeader(listing = listing)
@@ -151,7 +182,7 @@ fun CheckoutContent(
             }
         }
         availability?.let {
-            Button(onClick = {}, modifier = Modifier.padding(16.dp).fillMaxWidth()) {
+            Button(onClick = proceedToPayment, modifier = Modifier.padding(16.dp).fillMaxWidth()) {
                 Text("Proceed to Payment", modifier = Modifier.padding(8.dp))
             }
         }

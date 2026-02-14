@@ -1,5 +1,6 @@
 package com.codewithfk.domain.repository
 
+import com.codewithfk.domain.model.Booking
 import com.codewithfk.domain.model.BookingAvailability
 
 interface BookingRepository {
@@ -8,4 +9,11 @@ interface BookingRepository {
         tripDateID: String,
         numberOfGuests: Int
     ): Result<BookingAvailability>
+
+    suspend fun createBooking(
+        listingId: String,
+        tripDateID: String,
+        numberOfGuests: Int,
+        specialRequests: String? = null
+    ): Result<Booking>
 }
