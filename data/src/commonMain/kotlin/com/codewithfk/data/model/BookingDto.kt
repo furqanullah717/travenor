@@ -18,5 +18,7 @@ data class BookingDto(
     val status: String,
     val totalPrice: Double,
     val tripDateId: String,
-    val updatedAt: String
+    val updatedAt: String,
+    val listing: ListingSummaryDto?,
+    val tripDate: TripDateSummaryDto?
 )
