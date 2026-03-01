@@ -1,7 +1,5 @@
 package com.codewithfk.data.di
 
-import androidx.datastore.core.DataStore
-import androidx.datastore.preferences.core.Preferences
 import com.codewithfk.data.datasource.CacheDataSource
 import com.codewithfk.data.datasource.RemoteDataSource
 import com.codewithfk.data.repository.BookingRepositoryImpl
@@ -50,7 +48,6 @@ val dataModule = module {
     }
 
     single { RemoteDataSource(httpClient = get<HttpClient>(), get(), get()) }
-    single { CacheDataSource(dataStore = get<DataStore<Preferences>>()) }
 
     single<ListingRepository> {
         ListingRepositoryImpl(

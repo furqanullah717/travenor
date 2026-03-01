@@ -2,8 +2,8 @@ package com.codewithfk.travenor.di
 
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
-import com.codewithfk.data.datasource.createDataStore
-import com.codewithfk.data.datasource.dataStoreFileName
+import com.codewithfk.travenor.cache.createDataStore
+import com.codewithfk.travenor.cache.dataStoreFileName
 import kotlinx.cinterop.ExperimentalForeignApi
 import org.koin.core.module.Module
 import org.koin.dsl.module

@@ -1,2 +1,5 @@
-package com.codewithfk.presentation 
+package com.codewithfk.presentation
 
+actual fun platform(): String {
+    return "WASM JS"
+}
