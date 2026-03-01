@@ -1,15 +1,20 @@
 package com.codewithfk.travenor.cache
 
 import com.codewithfk.data.datasource.CacheDataSource
+import kotlinx.browser.localStorage
+import org.w3c.dom.get
+import org.w3c.dom.set
 
 class InMemoryCacheSource : CacheDataSource {
-    private val cache = mutableMapOf<String, String>()
+    companion object {
+        private const val KEY_AUTH_TOKEN = "auth_token"
+    }
 
     override suspend fun saveAuthToken(token: String) {
-        cache["auth_token"] = token
+        localStorage[KEY_AUTH_TOKEN] = token
     }
 
     override suspend fun getAuthToken(): String? {
-        return cache["auth_token"]
+        return localStorage[KEY_AUTH_TOKEN]
     }
 }
