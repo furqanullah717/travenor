@@ -9,6 +9,11 @@ import kotlinx.coroutines.flow.map
 
 class SignInUseCase(private val repository: UserRepository) {
     suspend fun execute(userName: String, password: String): Result<UserModel> {
-        return repository.login(userName, password)
+        val data = repository.login(userName, password)
+        if (data.isSuccess) {
+            return Result.success(data.getOrNull()!!)
+        } else {
+            return Result.failure(data.exceptionOrNull()!!)
+        }
     }
 }

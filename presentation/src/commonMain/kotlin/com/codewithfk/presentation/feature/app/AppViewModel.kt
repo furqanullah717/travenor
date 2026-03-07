@@ -7,7 +7,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
-class AppViewModel (private val useCase: GetAuthTokenUseCase): ViewModel() {
+class AppViewModel(private val useCase: GetAuthTokenUseCase) : ViewModel() {
 
     private val _uiState = MutableStateFlow<AppUiState>(AppUiState())
     val state = _uiState.asStateFlow()
@@ -17,9 +17,15 @@ class AppViewModel (private val useCase: GetAuthTokenUseCase): ViewModel() {
             loadAuthToken()
         }
     }
+
     suspend fun loadAuthToken() {
         _uiState.value = _uiState.value.copy(isLoading = true)
         val token = useCase.execute()
-        _uiState.value = _uiState.value.copy(isLoading = false, authToken = token)
+        if (token.isFailure) {
+            _uiState.value = _uiState.value.copy(isLoading = false, authToken = null)
+        } else {
+            _uiState.value = _uiState.value.copy(isLoading = false, authToken = token.getOrNull()!!)
+
+        }
     }
 }

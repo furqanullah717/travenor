@@ -51,4 +51,8 @@ class SignInViewModel(private val loginUseCase: SignInUseCase) : ViewModel() {
         }
     }
 
+    fun removeErrorMessage() {
+        _uiState.value = _uiState.value.copy(errorMessage = null)
+    }
+
 }

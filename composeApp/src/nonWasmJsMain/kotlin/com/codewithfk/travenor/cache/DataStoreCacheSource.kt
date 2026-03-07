@@ -20,9 +20,17 @@ class DataStoreCacheSource(private val dataStore: DataStore<Preferences>) : Cach
         }
     }
 
-    override suspend fun getAuthToken(): String? {
+    override suspend fun getAuthToken(): String {
         val key = stringPreferencesKey(KEY_AUTH_TOKEN)
         val preferences = dataStore.data.first()
-        return preferences[key]
+        return preferences[key] ?: ""
+    }
+
+    override suspend fun removeAuthToken(): Result<Boolean> {
+        val key = stringPreferencesKey(KEY_AUTH_TOKEN)
+        dataStore.edit { preferences ->
+            preferences.remove(key)
+        }
+        return Result.success(true)
     }
 }

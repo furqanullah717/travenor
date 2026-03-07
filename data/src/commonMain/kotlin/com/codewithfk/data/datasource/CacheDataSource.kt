@@ -4,7 +4,8 @@ package com.codewithfk.data.datasource
 
 interface CacheDataSource {
     suspend fun saveAuthToken(token: String)
-    suspend fun getAuthToken(): String?
+    suspend fun getAuthToken(): String
+    suspend fun removeAuthToken(): Result<Boolean>
 }
 
 //import androidx.datastore.core.DataStore

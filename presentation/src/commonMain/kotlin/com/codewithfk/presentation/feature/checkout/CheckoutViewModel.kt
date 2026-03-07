@@ -29,15 +29,15 @@ class CheckoutViewModel(
         viewModelScope.launch {
             _uiState.value = uiState.value.copy(isLoading = true)
             val item = getListingByIdUseCase.execute(itemID)
-            if (item == null) {
+            if (item.isFailure) {
                 _uiState.value = uiState.value.copy(
                     isLoading = false,
-                    errorMessage = "Failed to load item details"
+                    errorMessage = item.exceptionOrNull()?.message ?: "Failed to load item details"
                 )
             } else {
                 _uiState.value = uiState.value.copy(
                     isLoading = false,
-                    listing = item
+                    listing = item.getOrNull()
                 )
             }
         }
@@ -89,17 +89,18 @@ class CheckoutViewModel(
                 noOfPeople = numberOfGuests
             )
 
-            if (availability == null) {
+            if (availability.isFailure) {
                 _uiState.value = uiState.value.copy(
                     isCheckingAvailability = false,
-                    availabilityErrorMessage = "Failed to check availability",
+                    availabilityErrorMessage = availability.exceptionOrNull()?.message
+                        ?: "Failed to check availability",
                     bookingAvailability = null
                 )
             } else {
                 _uiState.value = uiState.value.copy(
                     isCheckingAvailability = false,
                     availabilityErrorMessage = null,
-                    bookingAvailability = availability
+                    bookingAvailability = availability.getOrNull()
                 )
             }
         }
@@ -131,30 +132,33 @@ class CheckoutViewModel(
                 noOfPeople = numberOfGuests
             )
 
-            if (booking == null) {
+            if (booking.isFailure) {
                 _uiState.value = uiState.value.copy(
                     creatingBooking = false,
-                    availabilityErrorMessage = "Failed to create booking",
+                    availabilityErrorMessage = booking.exceptionOrNull()?.message
+                        ?: "Failed to create booking",
                     paymentIntent = null
                 )
             } else {
-                booking.let {
+
+                booking.getOrNull()!!.let {
                     val paymentIntent = createPaymentIntentUseCase.execute(
                         bookingID = it.id,
                         amount = it.totalPrice,
-                        currency =it.currency
+                        currency = it.currency
                     )
-                    if (paymentIntent == null) {
+                    if (paymentIntent.isFailure) {
                         _uiState.value = uiState.value.copy(
                             creatingBooking = false,
-                            availabilityErrorMessage = "Failed to create payment intent",
+                            availabilityErrorMessage = paymentIntent.exceptionOrNull()?.message
+                                ?: "Failed to create payment intent",
                             paymentIntent = null
                         )
                     } else {
                         _uiState.value = uiState.value.copy(
                             creatingBooking = false,
                             availabilityErrorMessage = null,
-                            paymentIntent = paymentIntent
+                            paymentIntent = paymentIntent.getOrNull()!!
                         )
                     }
                 }

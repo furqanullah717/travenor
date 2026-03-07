@@ -54,6 +54,7 @@ import com.codewithfk.presentation.feature.checkout.CheckoutViewModel
 import com.codewithfk.travenor.navigation.NavRoutes
 import com.codewithfk.travenor.payments.PaymentResult
 import com.codewithfk.travenor.payments.StripePaymentHandler
+import com.codewithfk.travenor.utils.FormattingUtils
 import com.codewithfk.travenor.widgets.TravenorCircleImageButton
 import com.codewithfk.travenor.widgets.TravenorSpacer
 import org.jetbrains.compose.resources.vectorResource
@@ -79,10 +80,12 @@ fun CheckoutScreen(
                 val resultStatus = paymentHandler.processPayment(it.clientSecret)
                 when (resultStatus) {
                     is PaymentResult.Success -> {
-                        backStack.removeAll(listOf(
-                            NavRoutes.Checkout(itemId),
-                            NavRoutes.ListingDetails(itemId)
-                        ))
+                        backStack.removeAll(
+                            listOf(
+                                NavRoutes.Checkout(itemId),
+                                NavRoutes.ListingDetails(itemId)
+                            )
+                        )
                         backStack.add(NavRoutes.BookingList)
                     }
 
@@ -225,11 +228,22 @@ fun BookingAvailabilitySection(bookingAvailability: BookingAvailability) {
             )
             Spacer(modifier = Modifier.size(8.dp))
             bookingAvailability.priceCalculation?.let {
-                PriceRow(label = "Sub Total:", value = "$${it.subtotal}")
-                PriceRow(label = "Taxes:", value = "$${it.taxes}")
-                PriceRow(label = "Service Fee:", value = "$${it.serviceFee}")
-                PriceRow(label = "Total:", value = "$${it.total}")
-
+                PriceRow(
+                    label = "Sub Total:",
+                    value = FormattingUtils.formatCurrency(it.subtotal, it.currency)
+                )
+                PriceRow(
+                    label = "Taxes:",
+                    value = FormattingUtils.formatCurrency(it.taxes, it.currency)
+                )
+                PriceRow(
+                    label = "Service Fee:",
+                    value = FormattingUtils.formatCurrency(it.serviceFee, it.currency)
+                )
+                PriceRow(
+                    label = "Total:",
+                    value = FormattingUtils.formatCurrency(it.total, it.currency)
+                )
             }
         }
     }
@@ -284,11 +298,11 @@ fun TripDates(
                     TravenorSpacer(8.dp)
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "CheckIN: ${tripDate.startDate.split("T").first()}",
+                            text = "CheckIN: ${FormattingUtils.formatDate(tripDate.startDate)}",
                             style = MaterialTheme.typography.bodyMedium,
                         )
                         Text(
-                            text = "CheckOUT: ${tripDate.endDate.split("T").first()}",
+                            text = "CheckOUT: ${FormattingUtils.formatDate(tripDate.endDate)}",
                             style = MaterialTheme.typography.bodyMedium,
                         )
                     }

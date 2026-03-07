@@ -12,12 +12,12 @@ class CheckAvailabilityUseCase(private val repository: BookingRepository) {
         listingId: String,
         tripDateId: String,
         noOfPeople: Int
-    ): BookingAvailability? {
+    ): Result<BookingAvailability> {
         val data = repository.checkAvailability(listingId, tripDateId, noOfPeople)
         if (data.isSuccess) {
-            return data.getOrNull()
+            return Result.success(data.getOrNull()!!)
         } else {
-            return null
+            return Result.failure(data.exceptionOrNull()!!)
         }
     }
 }

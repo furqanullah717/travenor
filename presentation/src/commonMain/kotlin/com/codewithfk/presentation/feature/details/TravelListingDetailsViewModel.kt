@@ -25,15 +25,12 @@ class TravelListingDetailsViewModel(
         viewModelScope.launch {
             _uiState.value = state.value.copy(isLoading = true)
             val item = getListingDetailsUseCase.execute(itemID)
-            if (item == null) {
+            if (item.isFailure) {
                 _uiState.value =
-                    state.value.copy(isLoading = false, errorMessage = "Error loading details")
+                    state.value.copy(isLoading = false, errorMessage = item.exceptionOrNull()?.message ?: "Error loading details")
             } else {
-                _uiState.value = state.value.copy(isLoading = false, listing = item)
+                _uiState.value = state.value.copy(isLoading = false, listing = item.getOrNull())
             }
-            println(
-                "Details ViewModel: Loaded item details for ID $itemID: ${_uiState.value.listing}"
-            )
         }
     }
 

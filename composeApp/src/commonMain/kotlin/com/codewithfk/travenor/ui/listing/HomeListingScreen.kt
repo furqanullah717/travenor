@@ -15,10 +15,14 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -33,12 +37,15 @@ import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
 import coil3.compose.AsyncImage
 import com.codewithfk.domain.model.TravelListing
+import com.codewithfk.presentation.feature.listings.TravelListingNavigation
 import com.codewithfk.presentation.feature.listings.TravelListingViewModel
 import com.codewithfk.travenor.navigation.NavRoutes
 import com.codewithfk.travenor.theme.Orange
+import com.codewithfk.travenor.widgets.ErrorMessageBottomSheetDialog
 import com.codewithfk.travenor.widgets.MultiHighlightedText
 import com.codewithfk.travenor.widgets.TextHighlight
 import com.codewithfk.travenor.widgets.TravenorSpacer
+import kotlinx.coroutines.flow.collectLatest
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.ui.tooling.preview.Preview
 import org.koin.compose.viewmodel.koinViewModel
@@ -48,13 +55,25 @@ import travenorcmp.composeapp.generated.resources.notifications
 import travenorcmp.composeapp.generated.resources.user
 
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HomeListingScreen(
     backStack: NavBackStack<NavKey>,
     viewModel: TravelListingViewModel = koinViewModel()
 ) {
 
+    val bottomSheetState = rememberModalBottomSheetState()
     val uiState = viewModel.state.collectAsState()
+
+    LaunchedEffect(true){
+        viewModel.navigationState.collectLatest {
+            if(it is TravelListingNavigation.GoToLogin) {
+                backStack.add(NavRoutes.Login).also {
+                    backStack.remove(NavRoutes.Listing)
+                }
+            }
+        }
+    }
     Scaffold {
         Column(modifier = Modifier.padding(it)) {
             Row(modifier = Modifier.fillMaxWidth().padding(16.dp)) {
@@ -114,13 +133,6 @@ fun HomeListingScreen(
                 // Placeholder for loading state
                 CircularProgressIndicator()
             }
-            uiState.value.errorMessage?.let {
-                Text(
-                    text = it,
-                    color = Color.Red,
-                    modifier = Modifier.padding(16.dp)
-                )
-            }
 
             uiState.value.listings.takeIf { it.isNotEmpty() }?.let {
                 LazyRow {
@@ -131,6 +143,21 @@ fun HomeListingScreen(
                     }
                 }
             }
+        }
+
+        uiState.value.errorMessage?.let {
+            ModalBottomSheet(
+                sheetState = bottomSheetState,
+                onDismissRequest = { viewModel.handleError() },
+            ) {
+                ErrorMessageBottomSheetDialog(
+                    message = "Failed to load listings",
+                    description = it.message ?: "",
+                    buttonText = "Retry",
+                    onButtonClick = { viewModel.handleError() }
+                )
+            }
+
         }
     }
 }

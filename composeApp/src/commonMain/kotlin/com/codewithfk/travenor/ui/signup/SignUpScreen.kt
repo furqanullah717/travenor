@@ -17,10 +17,13 @@ import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -40,6 +43,7 @@ import androidx.navigation3.runtime.NavKey
 import com.codewithfk.presentation.feature.register.AuthNavigation
 import com.codewithfk.presentation.feature.signIn.RegisterViewModel
 import com.codewithfk.travenor.navigation.NavRoutes
+import com.codewithfk.travenor.widgets.ErrorMessageBottomSheetDialog
 import com.codewithfk.travenor.widgets.TravenorCircleImageButton
 import com.codewithfk.travenor.widgets.TravenorSpacer
 import com.codewithfk.travenor.widgets.TravenorTextField
@@ -47,6 +51,7 @@ import kotlinx.coroutines.flow.collectLatest
 import org.jetbrains.compose.ui.tooling.preview.Preview
 import org.koin.compose.viewmodel.koinViewModel
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SignUpScreen(backStack: NavBackStack<NavKey>, viewModel: RegisterViewModel = koinViewModel()) {
 
@@ -55,6 +60,7 @@ fun SignUpScreen(backStack: NavBackStack<NavKey>, viewModel: RegisterViewModel =
     val email = viewModel.email.collectAsState()
     val password = viewModel.password.collectAsState()
     val confirmPassword = viewModel.confirmPassword.collectAsState()
+    val bottomSheetState = rememberModalBottomSheetState()
 
     LaunchedEffect(true){
         viewModel.navigationState.collectLatest {
@@ -210,6 +216,24 @@ fun SignUpScreen(backStack: NavBackStack<NavKey>, viewModel: RegisterViewModel =
                 }) {
                     Text("Sign In", color = MaterialTheme.colorScheme.primary)
                 }
+            }
+        }
+
+        uiState.value.errorMessage?.let {
+            ModalBottomSheet(
+                sheetState = bottomSheetState,
+                onDismissRequest = { viewModel.removeErrorMessage() },
+                modifier = Modifier.padding(horizontal = 16.dp),
+                shape = RoundedCornerShape(16.dp)
+            ) {
+                ErrorMessageBottomSheetDialog(
+                    message = "Failed to Register",
+                    description = it,
+                    buttonText = "Retry",
+                    onButtonClick = {
+                        viewModel.removeErrorMessage()
+                    }
+                )
             }
         }
     }

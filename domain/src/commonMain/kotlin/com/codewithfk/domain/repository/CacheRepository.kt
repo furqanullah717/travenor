@@ -1,5 +1,6 @@
 package com.codewithfk.domain.repository
 
 interface CacheRepository {
-    suspend fun getAuthToken(): String?
+    suspend fun getAuthToken(): Result<String>
+    suspend fun removeAuthToken(): Result<Boolean>
 }

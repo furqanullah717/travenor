@@ -19,7 +19,7 @@ class ListingRepositoryImpl(val dataSource: RemoteDataSource) : ListingRepositor
             val models = TravelListingMapper.toDomain(listings)
             return Result.success(models)
         } else {
-            throw dtos.exceptionOrNull()!!
+            return Result.failure(dtos.exceptionOrNull()!!)
         }
     }
 
@@ -29,8 +29,8 @@ class ListingRepositoryImpl(val dataSource: RemoteDataSource) : ListingRepositor
             val dto = dtoResult.getOrNull()
             val model = dto?.let { TravelListingMapper.toDomain(it) }
             return Result.success(model)
-        } else {
-            throw dtoResult.exceptionOrNull()!!
+        }else {
+            return Result.failure(dtoResult.exceptionOrNull()!!)
         }
     }
 }

@@ -15,12 +15,12 @@ class CreatePaymentIntentUseCase(private val repository: PaymentRepository) {
         bookingID: String,
         amount: Double,
         currency: String
-    ): PaymentIntent? {
+    ): Result<PaymentIntent> {
         val data = repository.createPaymentIntent(bookingID,amount,currency)
         if (data.isSuccess) {
-            return data.getOrNull()
+            return Result.success(data.getOrNull()!!)
         } else {
-            return null
+            return Result.failure(data.exceptionOrNull()!!)
         }
     }
 }

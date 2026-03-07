@@ -39,6 +39,7 @@ import androidx.navigation3.runtime.NavKey
 import coil3.compose.AsyncImage
 import com.codewithfk.presentation.feature.details.TravelListingDetailsViewModel
 import com.codewithfk.travenor.navigation.NavRoutes
+import com.codewithfk.travenor.utils.FormattingUtils
 import com.codewithfk.travenor.widgets.TravenorCircleImageButton
 import com.codewithfk.travenor.widgets.TravenorSpacer
 import org.jetbrains.compose.resources.painterResource
@@ -179,7 +180,10 @@ fun TravelItemDetailsScreen(
                         ) {
 
                             Text(
-                                text = "${item.currency} ${item.price}",
+                                text = FormattingUtils.formatCurrency(
+                                    item.price ?: 0.0,
+                                    item.currency ?: "USD"
+                                ),
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = Color.Blue,
                                 modifier = Modifier,

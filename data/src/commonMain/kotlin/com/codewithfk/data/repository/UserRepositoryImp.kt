@@ -9,7 +9,10 @@ import com.codewithfk.domain.model.RegisterModel
 import com.codewithfk.domain.model.UserModel
 import com.codewithfk.domain.repository.UserRepository
 
-class UserRepositoryImp(val dataSource: RemoteDataSource, private val cacheDataSource: CacheDataSource) : UserRepository {
+class UserRepositoryImp(
+    val dataSource: RemoteDataSource,
+    private val cacheDataSource: CacheDataSource
+) : UserRepository {
     override suspend fun login(
         email: String,
         password: String
@@ -23,7 +26,7 @@ class UserRepositoryImp(val dataSource: RemoteDataSource, private val cacheDataS
                 cacheDataSource.saveAuthToken(response.token)
                 Result.success(userModel)
             } else {
-                Result.failure(Exception("Login failed with status code: ${response.exceptionOrNull()}"))
+                Result.failure(response.exceptionOrNull()!!)
             }
         } catch (e: Exception) {
             Result.failure(e)
@@ -39,7 +42,7 @@ class UserRepositoryImp(val dataSource: RemoteDataSource, private val cacheDataS
                 cacheDataSource.saveAuthToken(response.token)
                 Result.success(userModel)
             } else {
-                Result.failure(Exception("Registration failed with status code: ${response.exceptionOrNull()}"))
+                Result.failure(response.exceptionOrNull()!!)
             }
 
         } catch (ex: Exception) {

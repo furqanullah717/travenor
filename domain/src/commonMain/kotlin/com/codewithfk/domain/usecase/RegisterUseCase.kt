@@ -10,6 +10,11 @@ import kotlinx.coroutines.flow.map
 
 class RegisterUseCase(private val repository: UserRepository) {
     suspend fun execute(request: RegisterModel): Result<UserModel> {
-        return repository.register(request)
+        val data = repository.register(request)
+        if (data.isSuccess) {
+            return Result.success(data.getOrNull()!!)
+        } else {
+            return Result.failure(data.exceptionOrNull()!!)
+        }
     }
 }

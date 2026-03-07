@@ -13,6 +13,7 @@ import com.codewithfk.domain.usecase.GetAllListingUseCase
 import com.codewithfk.domain.usecase.GetAuthTokenUseCase
 import com.codewithfk.domain.usecase.GetListingByIdUseCase
 import com.codewithfk.domain.usecase.RegisterUseCase
+import com.codewithfk.domain.usecase.RemoveAuthTokenUseCase
 import com.codewithfk.domain.usecase.SignInUseCase
 import org.koin.dsl.module
 
@@ -44,5 +45,8 @@ val domainModule = module {
     }
     factory {
         GetAllBookingUseCase(get<BookingRepository>())
+    }
+    factory {
+        RemoveAuthTokenUseCase(get())
     }
 }

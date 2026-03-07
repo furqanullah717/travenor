@@ -13,12 +13,12 @@ class CreateBookingUseCase(private val repository: BookingRepository) {
         listingId: String,
         tripDateId: String,
         noOfPeople: Int
-    ): Booking? {
+    ): Result<Booking> {
         val data = repository.createBooking(listingId, tripDateId, noOfPeople)
         if (data.isSuccess) {
-            return data.getOrNull()
+            return Result.success(data.getOrNull()!!)
         } else {
-            return null
+            return Result.failure(data.exceptionOrNull()!!)
         }
     }
 }

@@ -9,12 +9,12 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
 class GetAllBookingUseCase(private val repository: BookingRepository) {
-    suspend fun execute(): List<Booking>? {
+    suspend fun execute(): kotlin.Result<List<Booking>> {
         val data = repository.getBookings()
         if (data.isSuccess) {
-            return data.getOrNull()
+            return Result.success(data.getOrNull()!!)
         } else {
-            return null
+            return Result.failure(data.exceptionOrNull()!!)
         }
     }
 }

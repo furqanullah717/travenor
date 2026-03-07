@@ -80,4 +80,8 @@ class RegisterViewModel(private val registerUseCase: RegisterUseCase) : ViewMode
         }
     }
 
+    fun removeErrorMessage() {
+        _uiState.value = _uiState.value.copy(errorMessage = null)
+    }
+
 }

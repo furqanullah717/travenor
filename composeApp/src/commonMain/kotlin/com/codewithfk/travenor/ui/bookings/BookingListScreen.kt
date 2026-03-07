@@ -25,6 +25,7 @@ import androidx.navigation3.runtime.NavKey
 import coil3.compose.AsyncImage
 import com.codewithfk.domain.model.Booking
 import com.codewithfk.presentation.feature.bookings.BookingListViewModel
+import com.codewithfk.travenor.utils.FormattingUtils
 import com.codewithfk.travenor.widgets.TravenorSpacer
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -88,8 +89,8 @@ fun BookingListItem(booking: Booking) {
                 Text(text = "${booking.listing?.title ?: "Unknown"}")
                 Text(
                     text = "${
-                        booking.tripDate?.startDate?.split("T")?.firstOrNull()
-                    } - ${booking.tripDate?.endDate?.split("T")?.firstOrNull()}"
+                        FormattingUtils.formatDate(booking.tripDate!!.startDate!!)
+                    } - ${FormattingUtils.formatDate(booking.tripDate!!.endDate!!)}"
                 )
             }
 

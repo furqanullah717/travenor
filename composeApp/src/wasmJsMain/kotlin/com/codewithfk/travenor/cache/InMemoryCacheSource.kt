@@ -14,7 +14,12 @@ class InMemoryCacheSource : CacheDataSource {
         localStorage[KEY_AUTH_TOKEN] = token
     }
 
-    override suspend fun getAuthToken(): String? {
-        return localStorage[KEY_AUTH_TOKEN]
+    override suspend fun getAuthToken():String {
+      return localStorage[KEY_AUTH_TOKEN]!!
+    }
+
+    override suspend fun removeAuthToken(): Result<Boolean> {
+        localStorage.removeItem(KEY_AUTH_TOKEN)
+        return Result.success(true)
     }
 }

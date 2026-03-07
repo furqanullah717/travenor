@@ -22,15 +22,15 @@ class BookingListViewModel(private val bookingUseCase: GetAllBookingUseCase) : V
         viewModelScope.launch {
             _uiState.value = uiState.value.copy(isLoading = true)
             val bookings = bookingUseCase.execute()
-            if (bookings == null) {
+            if (bookings.isFailure) {
                 _uiState.value = uiState.value.copy(
                     isLoading = false,
-                    errorMessage = "Failed to load bookings"
+                    errorMessage = bookings.exceptionOrNull()?.message ?: "Failed to load bookings"
                 )
             } else {
                 _uiState.value = uiState.value.copy(
                     isLoading = false,
-                    bookings = bookings
+                    bookings = bookings.getOrNull()!!
                 )
             }
         }

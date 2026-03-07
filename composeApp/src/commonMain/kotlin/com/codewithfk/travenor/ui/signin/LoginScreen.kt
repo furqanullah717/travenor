@@ -2,6 +2,7 @@ package com.codewithfk.travenor.ui.signin
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -9,6 +10,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -18,10 +20,13 @@ import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -41,6 +46,7 @@ import androidx.navigation3.runtime.NavKey
 import com.codewithfk.presentation.feature.register.AuthNavigation
 import com.codewithfk.presentation.feature.register.SignInViewModel
 import com.codewithfk.travenor.navigation.NavRoutes
+import com.codewithfk.travenor.widgets.ErrorMessageBottomSheetDialog
 import com.codewithfk.travenor.widgets.TravenorCircleImageButton
 import com.codewithfk.travenor.widgets.TravenorSpacer
 import com.codewithfk.travenor.widgets.TravenorTextField
@@ -49,12 +55,15 @@ import org.jetbrains.compose.ui.tooling.preview.Preview
 import org.koin.compose.viewmodel.koinViewModel
 
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun LoginScreen(backStack: NavBackStack<NavKey>, viewModel: SignInViewModel = koinViewModel()) {
 
     val uiState = viewModel.uiState.collectAsState()
     val email = viewModel.email.collectAsState()
     val password = viewModel.password.collectAsState()
+
+    val bottomSheetState = rememberModalBottomSheetState()
 
     LaunchedEffect(true) {
         viewModel.navigationState.collectLatest {
@@ -168,17 +177,6 @@ fun LoginScreen(backStack: NavBackStack<NavKey>, viewModel: SignInViewModel = ko
                 Text("Sign In", modifier = Modifier.padding(vertical = 8.dp))
             }
 
-            uiState.value.errorMessage?.let {
-                Text(
-                    text = it,
-                    color = MaterialTheme.colorScheme.error,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(16.dp),
-                    textAlign = TextAlign.Center
-                )
-            }
-
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -198,12 +196,25 @@ fun LoginScreen(backStack: NavBackStack<NavKey>, viewModel: SignInViewModel = ko
             }
         }
 
+        uiState.value.errorMessage?.let {
+            ModalBottomSheet(
+                sheetState = bottomSheetState,
+                onDismissRequest = { viewModel.removeErrorMessage() },
+                modifier = Modifier.padding(horizontal = 16.dp),
+                shape = RoundedCornerShape(16.dp)
+            ) {
+                ErrorMessageBottomSheetDialog(
+                    message = "Failed to sign in",
+                    description = it,
+                    buttonText = "Retry",
+                    onButtonClick = {
+                        viewModel.removeErrorMessage()
+                    }
+                )
+            }
+        }
+
     }
 
 }
 
-
-@Composable
-@Preview(showBackground = true)
-fun LoginScreenPreview() {
-}
