@@ -10,8 +10,20 @@
 		D10032E02F40855E00A97138 /* StripePaymentSheet in Frameworks */ = {isa = PBXBuildFile; productRef = D10032DF2F40855E00A97138 /* StripePaymentSheet */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		D15960A32F5DEAAF009BB7D5 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 1F7EB3D451455B811C67E86B /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 7A307179B15D3376A0D6D9EF;
+			remoteInfo = iosApp;
+		};
+/* End PBXContainerItemProxy section */
+
 /* Begin PBXFileReference section */
 		43F29545571815FC26F87D6F /* TravenorCMP.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TravenorCMP.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		D15960982F5DE98C009BB7D5 /* iosApp.xctestplan */ = {isa = PBXFileReference; lastKnownFileType = text; path = iosApp.xctestplan; sourceTree = "<group>"; };
+		D159609D2F5DEAAF009BB7D5 /* TravenorCMPUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TravenorCMPUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -38,6 +50,11 @@
 			path = Configuration;
 			sourceTree = "<group>";
 		};
+		D159609E2F5DEAAF009BB7D5 /* TravenorCMPUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = TravenorCMPUITests;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -49,14 +66,23 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		D159609A2F5DEAAF009BB7D5 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
 		DE073AE1AE442A1E54FFC3DD = {
 			isa = PBXGroup;
 			children = (
+				D15960982F5DE98C009BB7D5 /* iosApp.xctestplan */,
 				9E09640A8FCD7D6A37156E97 /* Configuration */,
 				420973D2C046602D9A345127 /* iosApp */,
+				D159609E2F5DEAAF009BB7D5 /* TravenorCMPUITests */,
 				E93AB1CB9DF5EF8FE634C0E6 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -65,6 +91,7 @@
 			isa = PBXGroup;
 			children = (
 				43F29545571815FC26F87D6F /* TravenorCMP.app */,
+				D159609D2F5DEAAF009BB7D5 /* TravenorCMPUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -96,6 +123,29 @@
 			productReference = 43F29545571815FC26F87D6F /* TravenorCMP.app */;
 			productType = "com.apple.product-type.application";
 		};
+		D159609C2F5DEAAF009BB7D5 /* TravenorCMPUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D15960A52F5DEAAF009BB7D5 /* Build configuration list for PBXNativeTarget "TravenorCMPUITests" */;
+			buildPhases = (
+				D15960992F5DEAAF009BB7D5 /* Sources */,
+				D159609A2F5DEAAF009BB7D5 /* Frameworks */,
+				D159609B2F5DEAAF009BB7D5 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				D15960A42F5DEAAF009BB7D5 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				D159609E2F5DEAAF009BB7D5 /* TravenorCMPUITests */,
+			);
+			name = TravenorCMPUITests;
+			packageProductDependencies = (
+			);
+			productName = TravenorCMPUITests;
+			productReference = D159609D2F5DEAAF009BB7D5 /* TravenorCMPUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -108,6 +158,10 @@
 				TargetAttributes = {
 					7A307179B15D3376A0D6D9EF = {
 						CreatedOnToolsVersion = 16.2;
+					};
+					D159609C2F5DEAAF009BB7D5 = {
+						CreatedOnToolsVersion = 16.2;
+						TestTargetID = 7A307179B15D3376A0D6D9EF;
 					};
 				};
 			};
@@ -129,12 +183,20 @@
 			projectRoot = "";
 			targets = (
 				7A307179B15D3376A0D6D9EF /* iosApp */,
+				D159609C2F5DEAAF009BB7D5 /* TravenorCMPUITests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
 		889B5517B273C09032FA841B /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D159609B2F5DEAAF009BB7D5 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -161,11 +223,18 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "if [ \"YES\" = \"$OVERRIDE_KOTLIN_BUILD_IDE_SUPPORTED\" ]; then\n  echo \"Skipping Gradle build task invocation due to OVERRIDE_KOTLIN_BUILD_IDE_SUPPORTED environment variable set to \\\"YES\\\"\"\n  exit 0\nfi\ncd \"$SRCROOT/..\"\n./gradlew :composeApp:embedAndSignAppleFrameworkForXcode\n";
+			shellScript = "if [ \"YES\" = \"$OVERRIDE_KOTLIN_BUILD_IDE_SUPPORTED\" ]; then\n  echo \"Skipping Gradle build task invocation due to OVERRIDE_KOTLIN_BUILD_IDE_SUPPORTED environment variable set to \\\"YES\\\"\"\n  exit 0\nfi\nexport JAVA_HOME=\"/Applications/Android Studio.app/Contents/jbr/Contents/Home\"\ncd \"$SRCROOT/..\"\n./gradlew :composeApp:embedAndSignAppleFrameworkForXcode\n";
 		};
 /* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		D15960992F5DEAAF009BB7D5 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		EA04AE722AEEC7A1EC649B6C /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -174,6 +243,14 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		D15960A42F5DEAAF009BB7D5 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 7A307179B15D3376A0D6D9EF /* iosApp */;
+			targetProxy = D15960A32F5DEAAF009BB7D5 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		5B2E90827439E95D8DFFA740 /* Release */ = {
@@ -290,6 +367,40 @@
 			};
 			name = Debug;
 		};
+		D15960A62F5DEAAF009BB7D5 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.codewithfk.travenor.TravenorCMPUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = iosApp;
+			};
+			name = Debug;
+		};
+		D15960A72F5DEAAF009BB7D5 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.codewithfk.travenor.TravenorCMPUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = iosApp;
+			};
+			name = Release;
+		};
 		DC014D3205DC6891171CF918 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			baseConfigurationReferenceAnchor = 9E09640A8FCD7D6A37156E97 /* Configuration */;
@@ -372,6 +483,15 @@
 			buildConfigurations = (
 				DC014D3205DC6891171CF918 /* Debug */,
 				83224A96B382421B8FD2DE6E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		D15960A52F5DEAAF009BB7D5 /* Build configuration list for PBXNativeTarget "TravenorCMPUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D15960A62F5DEAAF009BB7D5 /* Debug */,
+				D15960A72F5DEAAF009BB7D5 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

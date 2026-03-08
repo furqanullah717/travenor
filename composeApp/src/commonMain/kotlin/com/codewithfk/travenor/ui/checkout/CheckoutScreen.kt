@@ -42,6 +42,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.navigation3.runtime.NavBackStack
@@ -276,7 +277,7 @@ fun TripDates(
 
     Card(
         modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp))
-            .padding(16.dp),
+            .padding(16.dp).testTag("trip_dates_card"),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.onSecondary),
         elevation = CardDefaults.cardElevation(4.dp)
     ) {

@@ -26,6 +26,10 @@ class MainActivity : ComponentActivity() {
             App()
         }
     }
+
+    fun resetData(){
+        applicationContext.cacheDir.deleteRecursively()
+    }
 }
 
 @Preview

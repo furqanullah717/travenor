@@ -28,6 +28,7 @@ datastore = "1.2.0"
 stripeAndroid = "22.8.1"
 lifecycleRuntimeKtx = "2.10.0"
 composeBom = "2026.02.01"
+uiTest = "1.10.2"
 
 [libraries]
 coil-compose = { module = "io.coil-kt.coil3:coil-compose", version.ref = "coilCompose" }
@@ -87,6 +88,12 @@ androidx-compose-ui-tooling-preview = { group = "androidx.compose.ui", name = "u
 androidx-compose-ui-test-manifest = { group = "androidx.compose.ui", name = "ui-test-manifest" }
 androidx-compose-ui-test-junit4 = { group = "androidx.compose.ui", name = "ui-test-junit4" }
 androidx-compose-material3 = { group = "androidx.compose.material3", name = "material3" }
+
+#Testing
+kotlinx-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "coroutines" }
+koin-test = { module = "io.insert-koin:koin-test", version.ref = "koin" }
+ktor-client-mock = { module = "io.ktor:ktor-client-mock", version.ref = "ktorClientOkhttp" }
+ui-test = { module = "org.jetbrains.compose.ui:ui-test", version.ref = "uiTest" }
 
 
 [plugins]

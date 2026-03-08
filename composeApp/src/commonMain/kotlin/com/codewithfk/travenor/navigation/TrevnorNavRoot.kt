@@ -32,7 +32,7 @@ fun TrevnorNavRoot(userToken: String?) {
                 }
             }
         },
-        if(userToken!=null) NavRoutes.Listing else NavRoutes.Login
+        if(!userToken.isNullOrEmpty()) NavRoutes.Listing else NavRoutes.Login
     )
 
     NavDisplay(

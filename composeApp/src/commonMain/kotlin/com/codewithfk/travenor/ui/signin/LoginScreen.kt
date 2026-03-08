@@ -36,6 +36,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextAlign
@@ -111,7 +112,7 @@ fun LoginScreen(backStack: NavBackStack<NavKey>, viewModel: SignInViewModel = ko
 
             TravenorTextField(
                 email.value, onValueChange = { viewModel.onEmailChange(it) },
-                modifier = Modifier,
+                modifier = Modifier.testTag("login_email"),
                 placeholder = {
                     Text(
                         "Email Address",
@@ -125,7 +126,7 @@ fun LoginScreen(backStack: NavBackStack<NavKey>, viewModel: SignInViewModel = ko
 
             TravenorTextField(
                 password.value, onValueChange = { viewModel.onPasswordChange(it) },
-                modifier = Modifier,
+                modifier = Modifier.testTag("login_password"),
                 placeholder = {
                     Text(
                         "Password",
@@ -170,6 +171,7 @@ fun LoginScreen(backStack: NavBackStack<NavKey>, viewModel: SignInViewModel = ko
                 },
                 modifier = Modifier
                     .fillMaxWidth()
+                    .testTag("login_button")
                     .padding(horizontal = 16.dp),
                 shape = RoundedCornerShape(12.dp),
                 enabled = !uiState.value.isLoading

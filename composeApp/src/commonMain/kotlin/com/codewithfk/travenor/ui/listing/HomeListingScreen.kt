@@ -29,6 +29,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -65,9 +68,9 @@ fun HomeListingScreen(
     val bottomSheetState = rememberModalBottomSheetState()
     val uiState = viewModel.state.collectAsState()
 
-    LaunchedEffect(true){
+    LaunchedEffect(true) {
         viewModel.navigationState.collectLatest {
-            if(it is TravelListingNavigation.GoToLogin) {
+            if (it is TravelListingNavigation.GoToLogin) {
                 backStack.add(NavRoutes.Login).also {
                     backStack.remove(NavRoutes.Listing)
                 }
@@ -84,7 +87,10 @@ fun HomeListingScreen(
                     ).padding(4.dp)
                 ) {
                     Image(painter = painterResource(Res.drawable.user), contentDescription = null)
-                    Text("Leonardo", modifier = Modifier.padding(horizontal = 8.dp))
+                    Text(
+                        "Leonardo",
+                        modifier = Modifier.padding(horizontal = 8.dp).testTag("username")
+                    )
                 }
                 Spacer(Modifier.weight(1f))
 
@@ -131,13 +137,15 @@ fun HomeListingScreen(
             TravenorSpacer(8.dp)
             if (uiState.value.isLoading) {
                 // Placeholder for loading state
-                CircularProgressIndicator()
+                CircularProgressIndicator(
+                    modifier = Modifier.testTag("loading_indicator")
+                )
             }
 
             uiState.value.listings.takeIf { it.isNotEmpty() }?.let {
                 LazyRow {
                     items(it.size) { index ->
-                        DestinationCard(model = it[index]) {
+                        DestinationCard(model = it[index], testTag = "listing_card_$index") {
                             backStack.add(NavRoutes.ListingDetails(id = it.id))
                         }
                     }
@@ -164,12 +172,16 @@ fun HomeListingScreen(
 
 
 @Composable
-fun DestinationCard(model: TravelListing, onItemClick: (TravelListing) -> Unit) {
+fun DestinationCard(model: TravelListing, testTag: String, onItemClick: (TravelListing) -> Unit) {
     Column(
         modifier = Modifier
             .padding(start = 8.dp, end = 8.dp)
             .width(250.dp)
+            .semantics {
+                contentDescription = "Destination Card for ${model.title}"
+            }
             .background(Color.LightGray.copy(alpha = 0.1f), shape = RoundedCornerShape(16.dp))
+            .testTag(testTag)
             .clickable {
                 onItemClick(model)
             }

@@ -15,7 +15,7 @@ val kotlinVersion = libs.versions.kotlin.get()
 subprojects {
     configurations.all {
         resolutionStrategy.eachDependency {
-            if (requested.group == "org.jetbrains.kotlin" && requested.name.startsWith("kotlin-stdlib")) {
+            if (requested.group == "org.jetbrains.kotlin") {
                 useVersion(kotlinVersion)
             }
             because("Ensures all kotlin-stdlib dependencies use the same version")

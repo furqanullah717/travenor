@@ -32,6 +32,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.navigation3.runtime.NavBackStack
@@ -68,7 +69,7 @@ fun TravelItemDetailsScreen(
                 Text(text = uiState.value.errorMessage!!)
             } else {
                 val item = uiState.value.listing!!
-                Box(modifier = Modifier.fillMaxWidth().height(400.dp)) {
+                Box(modifier = Modifier.fillMaxWidth().height(400.dp).testTag("details_header")) {
                     item.images?.takeIf { it.isNotEmpty() }?.let {
                         AsyncImage(
                             modifier = Modifier.fillMaxSize(),
@@ -225,7 +226,7 @@ fun TravelItemDetailsScreen(
                 onClick = {
                     backStack.add(NavRoutes.Checkout(itemId))
                 },
-                modifier = Modifier.fillMaxWidth().padding(16.dp),
+                modifier = Modifier.fillMaxWidth().padding(16.dp).testTag("book_now_button"),
                 shape = RoundedCornerShape(12.dp)
             ) {
                 Text("Book Now", modifier = Modifier.padding(vertical = 8.dp))

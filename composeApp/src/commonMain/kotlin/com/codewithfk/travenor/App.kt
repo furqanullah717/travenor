@@ -7,10 +7,6 @@ import com.codewithfk.data.datasource.CacheDataSource
 import com.codewithfk.presentation.feature.app.AppViewModel
 import com.codewithfk.travenor.navigation.TrevnorNavRoot
 import com.codewithfk.travenor.payments.StripePaymentHandler
-import com.codewithfk.travenor.ui.listing.HomeListingScreen
-import com.codewithfk.travenor.ui.signin.LoginScreen
-import com.codewithfk.travenor.ui.signup.SignUpScreen
-import kotlinx.coroutines.launch
 import org.jetbrains.compose.ui.tooling.preview.Preview
 import org.koin.compose.getKoin
 import org.koin.compose.viewmodel.koinViewModel
